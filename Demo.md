@@ -376,4 +376,16 @@ host-record=br-srv.au-team.irpo,hq-rtr.au-team.irpo
 cname=wiki.au-team.irpo,hq-rtr.au-team.irpo
 cname=moodle.au-team.irpo,irpo.au-team.irpo
 ````
+````
+nano /usr/share/dnsmasq/init-system-common
+````
+Нужно найти строку 
+````
+DNSMASQ_OPTS="${DNSMASSQ_OPTS} --local-service"
+и превратить в 
+DNSMASQ_OPTS="${DNSMASSQ_OPTS} "
+````
 
+````
+systemctl restart dnsmasq
+````

@@ -205,3 +205,9 @@ systemctl restart frr
 ````
 systemctl ENABLE --now frr
 ````
+
+### HQ-SRV
+
+````
+nano /etc/network/interfaces
+````

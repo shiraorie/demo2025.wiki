@@ -248,4 +248,22 @@ gateway 192.168.200.1
 systemctl restart networking
 ````
 
+### HQ-SRV
+````
+apt install sudo
+````
 
+````
+useradd -u 1010 -m -s /bin/bash sshuser
+````
+
+````
+passwd sshuser
+````
+P@ssword - Пароль
+
+````
+echo "sshuser ALL=(ALL) NOPASSWD: ALL" >> /etc/sudoers
+````
+
+### BR-SRV

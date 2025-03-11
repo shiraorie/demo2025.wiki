@@ -102,4 +102,106 @@ systemctl restart frr
 systemctl restart frr
 ````
 
+````
+systemctl ENABLE --now frr
+````
 
+### BR-RTR
+
+```bash
+hostnamectl set-hostname br-rtr.au-team.irpo; exec bash
+````
+```bash
+nano /etc/network/interfaces
+```
+HQ-RTR INTERFACES
+````
+auto ens18
+iface ens18 inet static
+address 172.16.5.2/28
+gateway 172.16.5.1
+
+auto ens19
+iface ens19 inet static
+address 192.168.200.1/27
+
+auto tun0
+iface tun0 inet tunnel
+mode gre
+address 172.16.100.2
+netmask 255.255.255.252
+local 172.16.5.2
+endpoint 172.16.4.2
+ttl 255
+````
+
+````
+systemctl restart networking
+````
+
+````
+nano /etc/sysctl.conf || echo "net.ipv4.ip_forward=1" > /etc/sysctl.conf
+````
+
+
+````
+nano /etc/nftables.conf
+````
+Nftables.conf
+````
+*** policy accept
+table inet nat {
+chain postrouting {
+   type nat hook postrouting prioirty srcnat
+   oif "ens18" ip saddr { 192.168.200.0/27 } masquerade
+  }
+}
+````
+
+````
+systemctl enable --now nftables
+````
+
+````
+/etc/nftables.conf
+````
+
+````
+sysctl -p
+````
+
+````
+apt update && apt install frr -y
+````
+Настройка фрр
+````
+nano /etc/frr/daemons
+````
+
+````
+systemctl restart frr
+````
+
+Конфигурация фрр BR-RTR
+
+````
+1. vtysh
+2. conf t
+3.router ospf
+4.network 192.168.200.0/27 area 0
+5.network 172.16.100.0/30 area 0
+6.passive-interface default
+7.int tun0
+8.ex
+9.line vty
+10.password P@ssw0rd
+11.end
+````
+
+````
+systemctl restart frr
+````
+
+````
+systemctl ENABLE --now frr
+````

@@ -248,7 +248,7 @@ gateway 192.168.200.1
 systemctl restart networking
 ````
 
-### HQ-SRV
+### HQ-SRV И BR-SRV
 ````
 apt install sudo
 ````
@@ -266,4 +266,35 @@ P@ssword - Пароль
 echo "sshuser ALL=(ALL) NOPASSWD: ALL" >> /etc/sudoers
 ````
 
-### BR-SRV
+### HQ-RTR и BR-SRV
+
+````
+apt install sudo
+````
+
+````
+useradd -u 1010 -m -s /bin/bash net_admin
+````
+
+````
+passwd net_admin
+````
+P@ssword - Пароль
+
+````
+echo "net_admin ALL=(ALL) NOPASSWD: ALL" >> /etc/sudoers
+````
+
+### HQ-SRV
+````
+apt install openssh-server openssh-client
+````
+
+````
+nano /etc/ssh/sshd_config
+````
+:warning::warning::warning:Перемога:warning::warning:
+Типо нада менять порт но нам по:rocket:уй
+````
+
+````

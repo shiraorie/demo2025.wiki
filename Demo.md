@@ -309,4 +309,71 @@ echo "Authorized access only" > /etc/issue.net
 systemctl restart sshd
 ````
 
+### HQ-RTR DHCP
+````
+apt update && apt install -y isc-dhcp-server
+````
+
+````
+nano /etc/init.d/isc-dhcp-server
+````
+
+
+````
+echo "INTERFACES="/20"/" > /etc/init.d/isc-dhcp-server
+````
+
+````
+nano /etc/dhcp/dhcpd.conf
+````
+
+````
+subnet 192.168.10.0 netmask 255.255.255.240 {
+  range 192.168.10.2 192.168.10.2;
+  option routers 192.168.10.1;
+  option domain-name-servers 192.168.100.2;
+  server-name "au-team.irpo";
+  option domain-name "au-team.irpo";
+}
+````
+
+````
+systemctl restart isc-dhcp-server
+````
+
+### HQ-SRV DNSMASQ
+
+````
+apt update && apt install -y dnsmasq
+````
+
+````
+nano /etc/resolv.conf
+````
+
+````
+nameserver 10.0.1.4
+````
+
+````
+nano /etc/dnsmasq.conf
+````
+
+````
+domain=au-team.irpo
+
+server=/au-team.irpo/192.168.200.2
+
+server=10.0.1.4
+
+host-record=hq-rtr.au-team.irpo,192.168.100.1
+host-record=hq-srv.au-team.irpo,192.168.100.2
+host-record=hq-cli.au-team.irpo,192.168.10.2
+
+host-record=br-rtr.au-team.irpo,hq-rtr.au-team.irpo
+host-record=br-srv.au-team.irpo,hq-rtr.au-team.irpo
+
+cname=wiki.au-team.irpo,hq-rtr.au-team.irpo
+cname=moodle.au-team.irpo,irpo.au-team.irpo
+````
 

@@ -1,0 +1,35 @@
+### Наша задача разными схэмами обмануть эту гребаную лабалаторку :rocket:
+
+
+![image](https://github.com/user-attachments/assets/e7485aff-1f4f-405d-8f19-3b5c757c3dd4)
+
+![image](https://github.com/user-attachments/assets/b98e16b5-2f6b-4a10-bdd5-fc3c31b0f139)
+
+
+### HQ-RTR
+```bash
+hostnamectl set-hostname hq-rtr.au-team.irpo; exec bash
+````
+```bash
+nano /etc/network/interfaces
+```
+HQ-RTR INTERFACES
+````
+auto ens18
+iface ens18 inet static
+address 172.16.4.2/28
+gateway 172.16.4.1
+
+auto ens19
+iface ens19 inet static
+address 192.168.100.1/26
+
+auto tun0
+iface tun0 inet tunnel
+mode gre
+address 172.16.100.1
+netmask 255.255.255.252
+local 172.16.4.2
+endpoint 172.16.5.2
+ttl 255
+````

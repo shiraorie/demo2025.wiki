@@ -455,3 +455,88 @@ reboot
 samba-tool domain info 127.0.0.1
 ````
 
+### CLI
+
+удалить бред
+
+````
+apt-get remove alterator-datetime
+````
+
+````
+apt-get update && apt-get install -y task-auth-ad-sssd
+````
+
+Потом тестим 
+
+````
+cat /etc/resolv.conf
+````
+
+⚠️⚠️ До того как написать host нужно сделать Это⚠️⚠️
+
+на всех машинах а именно HQ-RTR,BR-RTR,HQ-SRV,BR-SRV,CLI
+в /etc/resolv.conf прописать 192.168.100.2
+
+````
+host au-team.irpo
+````
+
+### Настройка AD CLI
+
+![image](https://github.com/user-attachments/assets/ed2e7e8f-19cc-4cac-947e-042884cc922a)
+
+![image](https://github.com/user-attachments/assets/ab33ede4-8355-4e8c-970e-e31972efe6be)
+
+![image](https://github.com/user-attachments/assets/d782c86d-bd50-456d-a32f-892d5fb00abd)
+
+![image](https://github.com/user-attachments/assets/530bcd43-0584-4429-94a3-e283a1be2deb)
+
+![image](https://github.com/user-attachments/assets/eb27bd43-6f48-402b-ba6d-f444f091e720)
+
+
+### HQ-CLI
+````
+kinit Administrator
+````
+
+````
+id
+````
+
+````
+klist
+````
+
+````
+apt-get install -y admc
+````
+⚠️Если не работает то ⚠️
+````
+nano /etc/krb5.conf
+````
+![image](https://github.com/user-attachments/assets/c2d2d432-cf84-4dad-b251-a0dc3d5a9f36)
+
+ПИШЕМ 
+````
+admc
+````
+Создаем пять юзеров ⚠️
+![image](https://github.com/user-attachments/assets/5874f564-7f1e-42b9-9a59-82c31209d9a5)
+![image](https://github.com/user-attachments/assets/3af57a4c-27ab-4f24-98c9-29604a177cea)
+
+
+После идем в cmd
+
+````
+nano /etc/sudoers 
+````
+Пишем в конце
+````
+%hq ALL=(ALL) NOPASSWD: /bin/cat, /bin/grep, /usr/bin/id
+````
+
+
+
+
+

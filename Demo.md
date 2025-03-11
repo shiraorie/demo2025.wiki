@@ -209,5 +209,43 @@ systemctl ENABLE --now frr
 ### HQ-SRV
 
 ````
+hostnamectl set-hostname hq-srv.au-team.irpo; exec bash
+````
+
+````
 nano /etc/network/interfaces
 ````
+
+HQ-SRV INTERFACES
+````
+auto ens18
+iface ens18 inet static
+address 192.168.100.2/26
+gateway 192.168.100.1
+````
+
+
+````
+systemctl restart networking
+````
+
+### BR-SRV
+
+
+````
+hostnamectl set-hostname br-srv.au-team.irpo; exec bash
+````
+
+BR-SRV INTERFACES
+````
+auto ens18
+iface ens18 inet static
+address 192.168.200.2/27
+gateway 192.168.200.1
+````
+
+````
+systemctl restart networking
+````
+
+

@@ -285,7 +285,7 @@ P@ssword - Пароль
 echo "net_admin ALL=(ALL) NOPASSWD: ALL" >> /etc/sudoers
 ````
 
-### HQ-SRV
+### HQ-SRV BR-SRV
 ````
 apt install openssh-server openssh-client
 ````
@@ -296,5 +296,17 @@ nano /etc/ssh/sshd_config
 :warning::warning::warning:Перемога:warning::warning:
 Типо нада менять порт но нам по:rocket:уй
 ````
+Port 2025
+AllowUsers sshuser
+MaxAuthTries 2
+Banner /etc/issue.net
+````
 
 ````
+echo "Authorized access only" > /etc/issue.net
+````
+````
+systemctl restart sshd
+````
+
+

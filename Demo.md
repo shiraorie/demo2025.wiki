@@ -536,7 +536,53 @@ nano /etc/sudoers
 %hq ALL=(ALL) NOPASSWD: /bin/cat, /bin/grep, /usr/bin/id
 ````
 
+### HQ-SRV MDADM
+
+````
+lsblk
+````
+
+````
+apt-update && apt install mdadm
+````
+
+````
+lsblk
+````
+
+````
+mdadm --create --verbose /dev/md0 --level=5 --raid-devices=3 /dev/sdb /dev/sdc /dev/sdd
+````
+
+````
+cat /proc/mdstat
+````
 
 
+````
+mdadm --detail --scan | tee -a /etc/mdadm.conf
+````
 
+````
+mkfs.ext4 /dev/md0
+````
 
+````
+mkdir -p /raid5
+````
+
+````
+mount -a
+````
+
+````
+apt update && apt install -y nfs-kernel-server
+````
+
+````
+mkdir -p /raid5/nfs
+````
+
+````
+chmod 777 /raid/nfs
+````

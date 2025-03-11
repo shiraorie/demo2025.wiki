@@ -392,7 +392,7 @@ systemctl restart dnsmasq
 
 
 ### Время на тачках Кчаууу
-![image](https://github.com/user-attachments/assets/316cee62-8d4c-45ab-bbf2-db9457f48fab)
+<img src="https://github.com/user-attachments/assets/316cee62-8d4c-45ab-bbf2-db9457f48fab" width="300" height="200" />
 
 ````
 timedatectl status
@@ -402,4 +402,6 @@ timedatectl status
 timedatectl  set-timezone Asia/Yekaterinburg
 ````
 
-# Моудль 2
+# MOODLE EPTA 2
+
+### 

@@ -33,3 +33,73 @@ local 172.16.4.2
 endpoint 172.16.5.2
 ttl 255
 ````
+
+````
+systemctl restart networking
+````
+
+````
+nano /etc/sysctl.conf || echo "net.ipv4.ip_forward=1" > /etc/sysctl.conf
+````
+
+
+````
+nano /etc/nftables.conf
+````
+Nftables.conf
+````
+*** policy accept
+table inet nat {
+chain postrouting {
+   type nat hook postrouting prioirty srcnat
+   oif "ens18" ip saddr { 192.168.100.0/26, 192.168.10.0/28} masquerade
+  }
+}
+````
+
+````
+systemctl enable --now nftables
+````
+
+````
+/etc/nftables.conf
+````
+
+````
+sysctl -p
+````
+
+````
+apt update && apt install frr -y
+````
+Настройка фрр
+````
+nano /etc/frr/daemons
+````
+
+````
+systemctl restart frr
+````
+
+Конфигурация фрр HQ-RTR
+
+````
+1. vtysh
+2. conf t
+3.router ospf
+4.passive-interface default
+4.network 192.168.100.0/26 area 0
+5.network 192.168.10.0/28 area 0
+6.network 172.16.100.0/30 area 0
+7.int tun0
+8.ex
+9.line vty
+10.password P@ssw0rd
+11.end
+````
+
+````
+systemctl restart frr
+````
+
+

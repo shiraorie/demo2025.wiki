@@ -404,4 +404,54 @@ timedatectl  set-timezone Asia/Yekaterinburg
 
 # MOODLE EPTA 2
 
-### 
+### BR-SRV
+
+````
+apt update && apt install -y samba* krb5* winbind smbclient
+````
+
+````
+hostname
+````
+Ожидается ответ
+br-srv.au-team.irpo
+
+````
+domainname au-team.irpo
+````
+
+Сброс самбы
+````
+rm -f /etc/samba/smb.conf
+````
+
+````
+rm -rf /var/lib/samba
+````
+
+````
+rm -rf /var/cache/samba/
+````
+
+````
+mkdir -p /var/lib/samba/sysvol
+````
+
+````
+ip link delete docker0
+````
+
+Настройка самбы 
+
+````
+Samba-tool --realm=au-team.irpo --domain=au-team –adminpass=”PAssw0rd” --dnsbackend=SAMBA_INTERNAL --option=”dns forwrder=192.168.100.2” --server-role=dc 
+````
+Обязательно reboot
+````
+reboot
+````
+
+````
+samba-tool domain info 127.0.0.1
+````
+

@@ -389,3 +389,16 @@ DNSMASQ_OPTS="${DNSMASSQ_OPTS} "
 ````
 systemctl restart dnsmasq
 ````
+
+
+### Время на тачках Кчаууу
+
+````
+timedatectl status
+````
+Если не Asia/Yekaterinburg то
+````
+timedatectl  set-timezone Asia/Yekaterinburg
+````
+
+#### Моудль 2

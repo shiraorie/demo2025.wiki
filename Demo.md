@@ -392,6 +392,7 @@ systemctl restart dnsmasq
 
 
 ### Время на тачках Кчаууу
+![image](https://github.com/user-attachments/assets/316cee62-8d4c-45ab-bbf2-db9457f48fab)
 
 ````
 timedatectl status

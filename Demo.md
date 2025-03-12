@@ -732,4 +732,83 @@ HQ-RTR ansible_host=hq-rtr.au-team.irpo
 [br]
 BR-RTR ansible_host=br-rtr.au-team.irpo
 
-```
+````
+
+### SSH  
+⚠️nameserver везде сделать 192.168.100.2⚠️
+
+BR-SRV
+````
+ssh-keygen -t rsa -b 2048
+````
+Копируем ssh-key
+````
+ssh-copy-id hq-rtr.au-team.irpo
+````
+
+````
+ssh-copy-id hq-srv.au-team.irpo
+````
+
+````
+ssh-copy-id hq-cli.au-team.irpo
+````
+
+````
+ssh-copy-id br-rtr.au-team.irpo
+````
+
+### тесты ansible
+br-srv
+````
+ansible all -m ping
+````
+![image](https://github.com/user-attachments/assets/919bbb55-f321-491a-b181-9880f793cccc)
+ждем такой ответ
+
+### Docker BR-SRV moodle
+````
+apt update && apt install -y docker.io docker-compose
+````
+
+````
+systemctl enable --now docker.service
+````
+
+Создаем авто деплой
+````
+nano ~/wiki.yml
+````
+КОНФИГ WIKI.YML
+````
+version: '3'
+services:
+  MediaWiki:
+    container_name: wiki
+    image: mediawiki
+    restart: always
+    ports:
+      - 8000:80
+    links:
+      - database
+    volumes:
+      - images:/var/www/html/images
+      # - ./LocalSettings.php:/var/www/html/LocalSettings.php
+
+  database:
+    container_name: db
+    image: mariadb
+    restart: always
+    environment:
+      MYSQL_DATABASE: mediawiki
+      MYSQL_USER: wiki
+      MYSQL_PASSWORD: DEP@ssw0rd
+      MYSQL_RANDOM_ROOT_PASSWORD: 'yes'
+    volumes:
+      - dbvolume:/var/lib/mariadb
+
+volumes:
+  images:
+  dbvolume:
+    external: true
+````

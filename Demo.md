@@ -906,3 +906,252 @@ docker-compose -f wiki.yml up -d
 ````
 
 Идем на Cli
+Чекаем как там вики
+https://wiki.au-team.irpo:8080
+• вход из под пользователя wiki с паролем WikiP@ssw0rd:
+
+
+### BR-RTR NFTABLES
+````
+nano /etc/nftables.conf
+````
+
+редачим вот так
+![image](https://github.com/user-attachments/assets/7dbad745-d340-4485-8cdb-e80205fd5c25)
+
+add
+
+````
+chain prerouting {
+   type nat hook postrouting priority filter: policy accept
+   ip daddr 172.16.5.2 tcp dport 2024 dnat ip to 192.168.200.2:2024
+   ip daddr 172.16.5.2 tcp dport 80 dnat ip to 192.168.200.2:8080
+}
+````
+
+### HQ-RTR NFTABLES
+![image](https://github.com/user-attachments/assets/8bdd450c-c02a-453d-af69-9e96b6f2ecd0)
+````
+chain prerouting {
+   type nat hook postrouting priority filter: policy accept
+   ip daddr 172.16.4.1 tcp dport 2024 dnat ip to 192.168.100.2:2024}
+````
+
+### HQ-SRV MOODLE
+
+````
+apt install -y apache* -y
+````
+
+````
+apt install -y php php8.2 php-curl php-zip php-xml libapache2-mod-php php-mysql php-mbstring php-gd php-intl php-soap -y
+````
+
+#### moodle mysql субд так же hq-srv
+````
+apt install -y mariadb-* -y
+````
+ребут services
+````
+systemctl enable --now mariadb
+````
+
+````
+systemctl enable --now apache2
+````
+Создаем бд
+````
+mysql
+````
+CREATE DATABASE moodledb DEFAULT CHARACTER SET utf8 COLLATE utf8_unicode_ci;
+````
+
+````
+CREATE USER 'moodle'@'localhost' IDENTIFIED BY 'P@ssw0rd';
+````
+
+````
+GRANT SELECT,INSERT,UPDATE,DELETE,CREATE,CREATE TEMPORARY TABLES,DROP,INDEX,ALTER ON moodle.* TO 'moodle'@'localhost';
+````
+
+````
+EXIT;
+````
+
+#### git MOODLE
+````
+apt update && apt install -y git
+````
+Дергаем модуль
+````
+git clone git://git.moodle.org/moodle.git
+````
+
+````
+cd moodle
+````
+
+````
+git branch -a
+````
+![image](https://github.com/user-attachments/assets/5eb29c5a-83f6-493d-8718-4b3a35ed11e0)
+
+````
+git branch --track MOODLE_403_STABLE origin/MOODLE_403_STABLE 
+````
+проверяем: 
+````
+git checkout MOODLE_403_STABLE
+````
+![image](https://github.com/user-attachments/assets/f51bb72e-50da-4c6d-a334-c0b1b613e496)
+
+
+• Копируем локальный репозиторий в /var/www/html/: cd ../ cp -R moodle /var/www/html/ 
+
+````
+ cd ../
+````
+
+````
+cp -R moodle /var/www/html/ 
+````
+Права и патапочки
+````
+mkdir /var/moodledata 
+````
+
+````
+chown -R www-data /var/moodledata 
+````
+
+````
+chmod -R 777 /var/moodledata 
+````
+
+````
+chmod -R 0755 /var/www/html/moodle 
+````
+
+````
+chown -R www-data:www-data /var/www/html/moodle 
+````
+
+#### Настройка апачиии 
+
+````
+nano /etc/apache2/sites-available/moodle.conf
+````
+Конфиг апача
+````
+<VirtualHost *:80>
+    ServerName au-team.irpo
+    ServerAlias moodle.au-team.irpo
+    DocumentRoot /var/www/html/moodle
+
+    <Directory "/var/www/html/moodle">
+        AllowOverride All
+        Options -Indexes +FollowSymLinks
+    </Directory>
+</VirtualHost>
+````
+> ***Примечание:*** где: ServerName - основное имя домена 
+ServerAlias - дополнительное имя, по которому будет доступен сайт 
+DocumentRoot - путь до проекта для этого домена AllowOverride All - когда сервер находит .htaccess файл (как определено AccessFileName) ему необходимо знать какие директивы, объявленные в том файле могут отменять ранее утановленную информацию доступа. Эта директива может быть установлена в None, т.е. чтобы сервер не читал файл .htaccess. Если она установленна в All - сервер будет допускать все директивы .htaccess файла. 
+Options -Indexes +FollowSymLinks - означает, что если каталог является символьной ссылкой, перейдите по ссылке 
+
+
+ Создаём символьную ссылку из sites-available на sites-enabled:
+
+````
+ln -s /etc/apache2/sites-available/moodle.conf /etc/sites-enabled/ 
+````
+• Проверяем синтаксис файла виртуального хоста: 
+````
+apachectl configtest
+````
+
+Ждем ответа 
+Syntax OK
+
+Правим количество входных переменных, которые могут быть приняты в одном запросе, для работы Moodle - необходимо 5000, а значение в php.ini по умолчанию 1000: 
+
+````
+sed -i "s/; max_input_vars = 1000/max_input_vars = 5000/g" /etc/php/8.0/apache2-mod_php/php.ini
+````
+
+После можно переходить в браузер для установки Moodle по http://<IP | domain-name>/install.php 
+
+
+o Открываем firefox переходим на http://moodle.au-team.irpo/moodle  - выбираем Язык - нажимаем Далее:
+
+![image](https://github.com/user-attachments/assets/047595c9-0b88-4ee1-8da9-8659bca1bed9)
+
+![image](https://github.com/user-attachments/assets/a82a0714-d3ad-4cde-ae1b-f303e6a932d7)
+
+
+• Выбираем драйвер баз данных MariaDB - нажимаем Далее:
+
+
+![image](https://github.com/user-attachments/assets/b2a88d46-e422-4ef0-9838-83ba53de946f)
+
+
+Заполняем параметры ранее созданной Базы данных - пользователя БД, пароль и порт:
+ИМЯ БАЗЫ ДАННЫХ moodledb
+ПОЛЬЗОВАТЕЛЬ moodle
+ПАРОЛЬ P@ssw0rd
+
+• нажимаем Продолжить:
+
+![image](https://github.com/user-attachments/assets/3bf5c815-e1f7-4c95-a1e8-3bf7ec5fdf17)
+
+
+• Нажимаем Продолжить: o к настройке HTTPS можно вернуться после настройки Центра Сертификации
+
+![image](https://github.com/user-attachments/assets/89a0d574-eef7-477c-a2d4-139f0a12d68e)
+
+• заполняем необходимые сведения и нажимаем Обновить профиль:
+
+![image](https://github.com/user-attachments/assets/7cd829c6-874b-47fd-ad8d-e0fe40c62277)
+![image](https://github.com/user-attachments/assets/40affca6-c281-4add-a75c-fad231cbec9b)
+
+Заполняем необходимые сведения и нажимаем Сохранить изменения
+![image](https://github.com/user-attachments/assets/f9ea6862-f906-4e4b-91f3-428cc531b56c)
+![image](https://github.com/user-attachments/assets/5df25eb3-0c44-454d-b40a-b75174b7f278)
+
+
+#### Настройте веб-сервер nginx как обратный прокси-сервер на HQ-RTR 
+
+• При обращении к HQ-RTR по доменному имени moodle.au-team.irpo клиента должно перенаправлять на HQ-SRV на стандартный порт, на сервис moodle 
+• При обращении к HQ-RTR по доменному имени wiki. au-team.irpo клиента должно перенаправлять на BR-SRV на порт, на сервис mediwiki
+
+HQ-RTR
+````
+apt update && apt install -y nginx
+````
+
+````
+systemctl start nginx
+````
+
+````
+systemctl enable nginx
+````
+
+Откройте новый файл конфигурации для настройки виртуальных хостов:
+
+````
+nano /etc/nginx/sites-available/reverse-proxy.conf
+````
+Добавьте настройки для проксирования запросов :
+Добавьте конфигурацию в файл reverse-proxy.conf:
+![image](https://github.com/user-attachments/assets/03394497-d493-471f-a6ad-a24c833968b8)
+
+•  Создайте символическую ссылку на этот файл в папке sites-enabled для активации конфигурации:
+
+````
+ln -s /etc/nginx/sites-available/reverse-proxy.conf /etc/nginx/sites-enabled/
+````
+
+
+
+

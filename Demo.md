@@ -1151,7 +1151,27 @@ nano /etc/nginx/sites-available/reverse-proxy.conf
 ````
 ln -s /etc/nginx/sites-available/reverse-proxy.conf /etc/nginx/sites-enabled/
 ````
+Проверка синткс
+````
+nginx -t
+````
+Ждем типо  лялял лял ял л syntax OK 
+ если гуд то 
 
+````
+systemctl reload nginx
+````
+
+#### бРАУЗЕР ЯД HQ-CLI
+ 9. Удобным способом установите приложение Яндекс Браузере для организаций на HQ-CLI 
+• Установку браузера отметьте в отчёте
+cmd
+````
+apt-get install yandex-browser-stable
+````
+![image](https://github.com/user-attachments/assets/e7f09f65-25b9-43c5-9c70-02cf37d5ca26)
+
+ВвСЕ ПОСОС
 
 
 

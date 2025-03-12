@@ -871,3 +871,32 @@ user@192.168.10.2:~/Download/LocalSettings.php
 
 
 • Передаём его на HQ-SRV: scp LocalSettings.php admin@11.11.11.11:/tmp HQ-SRV: • Проверяем:
+````
+ls /tmp/
+````
+Ответ такой : LocalSettings.php
+
+Пишем 
+````
+pwd
+````
+
+````
+ls
+````
+ответ : LocalSettings.php , Tmp, wiki.yml
+
+Идем в wiki.yml
+````
+nano ~/wiki.yml
+````
+Нужно ракоментить
+````
+# - ./LocalSettings.php:/var/wwww/html/LocalSettings.php
+````
+Убираем #
+Перезапускаем сервисы средствами docker-compose: 
+````docker-compose -f wiki.yml stop````
+````docker-compose -f wiki.yml up -d````
+
+Идем на Cli

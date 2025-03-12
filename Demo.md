@@ -630,7 +630,7 @@ df -h | grep /mnt/nfs
 ````
 
 
-### Chrony server
+### Chrony server HQ-RTR 
 
 ````
 apt install -y chrony
@@ -661,10 +661,75 @@ allow - кому разрешается подключаться к сервер
 (закомментированный блок писать не надо, как пример описание всех используемых в задании сетей) • Запускаем и добавляем в автозагрузку службу chronyd: И не забываем рестартать сервис
 .
 
+````
+systemctl enable --now chrony
+````
 
-### Chrony client
+
+````
+systemctl restart chrony
+````
+
+````
+chronyc sources
+````
+
+### Chrony client  HQ-SRV BR-SRV BR-RTR:
 
 ````
 apt install -y chrony
 ````
 
+````
+nano /etc/chrony/chrony.conf
+````
+
+Коментим 
+````
+#pool 2.debian.pool.ntp.org iburst
+````
+Пишем 
+````
+server 192.168.100.1 iburst prefer
+````
+> ***Примечание:*** где:
+192.168.100.1 - IPv4 адрес HQ-R;
+
+````
+systemctl enable --now chrony
+````
+
+
+````
+systemctl restart chrony
+````
+
+НА HQ-RTR ПИШЕМ
+````
+chronyc clients
+````
+
+### Ansible BR-SRV
+
+````
+apt update && apt install -y ansible
+````
+Создаем папку !!
+````
+mkdir -p /etc/ansible
+````
+Создаем конфиг
+````
+nano /etc/ansible/hosts
+````
+Пишем в конфиг
+````
+[hq]
+HQ-SRV ansible_host=hq-srv.au-team.irpo
+HQ-CLI ansible_host=hq-cli.au-team.irpo
+HQ-RTR ansible_host=hq-rtr.au-team.irpo
+
+[br]
+BR-RTR ansible_host=br-rtr.au-team.irpo
+
+```

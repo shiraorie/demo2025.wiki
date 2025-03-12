@@ -812,3 +812,62 @@ volumes:
   dbvolume:
     external: true
 ````
+
+Устоновка СУБД
+
+````
+apt install –y mariadb-*
+````
+
+````
+docker volume create dbvolume 
+````
+
+````
+docker-compose -f wiki.yml up -d
+````
+Проверка
+````
+docker ps
+````
+MediaWiki должна быть доступна извне через порт 8080 HQ-R: 
+#### Идем на hq-cli все еще wiki
+cmd
+````
+nano /etc/hosts
+````
+делаем локальный dns
+````
+192.168.200.2 mediawiki.au-team.irpo mdeiawiki
+````
+
+чапаем в браузер легендарную лису 
+и тут такая возня
+http://mediawiki.au-team.irpo:8080
+
+![image](https://github.com/user-attachments/assets/93398004-e81d-43b2-9369-eaaa1ad26723)
+![image](https://github.com/user-attachments/assets/29e02fc8-0924-43f1-abef-805bb58cc3c5)
+
+> ***Примечание:*** • Заполняем параметры подключение к Базе Данных в соответствие с заданными переменными окружения в wiki.yml, которые соответствуют требованиям задания:
+
+![image](https://github.com/user-attachments/assets/3549e834-368d-4aa1-9702-70153914ede0)
+
+![image](https://github.com/user-attachments/assets/efbcfebc-c36d-4d7e-9eac-24ebae3ba651)
+
+
+Заполняем необходимые сведения
+![image](https://github.com/user-attachments/assets/8264beb1-9a87-4fc4-8b8d-6eea10f15d6d)
+
+![image](https://github.com/user-attachments/assets/bfe6f4bc-5870-4854-bac2-dbf87f0ab16b)
+> ***Примечание:*** • После чего будет автоматически скачен файл LocalSettings.php - который необходимо передать на HQ-SRV в домашнюю директорию пользователя root туда же где лежим wiki.yml:
+
+![image](https://github.com/user-attachments/assets/8bb073f5-cf39-4136-8931-c47c050a5c78)
+
+ Забираем файл LocalSettings.php с CLI: scp 
+user@192.168.10.2:~/Download/LocalSettings.php
+
+
+![image](https://github.com/user-attachments/assets/a643d3b9-1761-4393-9e91-0a13727f0950)
+
+
+• Передаём его на HQ-SRV: scp LocalSettings.php admin@11.11.11.11:/tmp HQ-SRV: • Проверяем:

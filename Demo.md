@@ -586,3 +586,52 @@ mkdir -p /raid5/nfs
 ````
 chmod 777 /raid/nfs
 ````
+Отредачить Exports
+
+````
+nano /etc/exports
+````
+
+Добавить строку
+
+````
+/raid5/nfs *(rw,sync,no_subtree_check)
+````
+
+Применить
+
+````
+exportfs -ra
+````
+
+````
+systemctl restart nfs-kernel-server
+````
+
+### Hq-cli Монтирование
+
+cmd
+
+````
+mkdir -p /mnt/nfs
+````
+
+Добавить строку
+
+````
+nano /etc/fstab
+````
+````
+hq-srv.au-team.irpo:/raid5/nfs /mnt/nfs nfs defaults 0 0
+````
+
+````
+df -h | grep /mnt/nfs
+````
+
+
+### Chrony server
+
+
+### Chrony client
+

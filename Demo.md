@@ -632,6 +632,32 @@ df -h | grep /mnt/nfs
 
 ### Chrony server
 
+````
+apt install -y chrony
+````
+
+````
+nano /etc/chrony/chrony.conf
+````
+
+Коментим 
+````
+#pool 2.debian.pool.ntp.org iburst
+````
+Добовляем
+
+````
+server 127.0.0.1 iburst prefer
+hwtimestamp *
+local stratum 5
+allow 0/0
+````
+> ***Примечание:*** Это важная информация для пользователей.
+
 
 ### Chrony client
+
+````
+apt install -y chrony
+````
 

@@ -896,7 +896,13 @@ nano ~/wiki.yml
 ````
 Убираем #
 Перезапускаем сервисы средствами docker-compose: 
-````docker-compose -f wiki.yml stop````
-````docker-compose -f wiki.yml up -d````
+
+````
+docker-compose -f wiki.yml stop
+````
+
+````
+docker-compose -f wiki.yml up -d
+````
 
 Идем на Cli

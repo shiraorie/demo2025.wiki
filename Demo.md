@@ -644,6 +644,10 @@ hq-srv.au-team.irpo:/raid5/nfs /mnt/nfs nfs defaults 0 0
 ````
 
 ````
+mount -a
+````
+
+````
 df -h | grep /mnt/nfs
 ````
 

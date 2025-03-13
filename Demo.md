@@ -24,6 +24,11 @@ auto ens19
 iface ens19 inet static
 address 192.168.100.1/26
 
+auto ens20
+ifcae ens20 inet static
+address 192.168.10.1/28
+
+
 auto tun0
 iface tun0 inet tunnel
 mode gre
@@ -127,10 +132,6 @@ gateway 172.16.5.1
 auto ens19
 iface ens19 inet static
 address 192.168.200.1/27
-
-auto ens20
-ifcae ens20 inet static
-address 192.168.10.1/28
 
 auto tun0
 iface tun0 inet tunnel

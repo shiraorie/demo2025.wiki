@@ -374,7 +374,7 @@ host-record=br-rtr.au-team.irpo,192.168.200.1
 host-record=br-srv.au-team.irpo,192.168.200.2
 
 cname=wiki.au-team.irpo,hq-rtr.au-team.irpo
-cname=moodle.au-team.irpo,irpo.au-team.irpo
+cname=moodle.au-team.irpo,hq-rtr.au-team.irpo
 ````
 ````
 nano /usr/share/dnsmasq/init-system-common

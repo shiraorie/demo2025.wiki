@@ -449,6 +449,11 @@ ip link delete docker0
 ````
 Samba-tool --realm=au-team.irpo --domain=au-team –adminpass=”PAssw0rd” --dnsbackend=SAMBA_INTERNAL --option=”dns forwrder=192.168.100.2” --server-role=dc 
 ````
+ну или коротко
+````
+samba-tool domain provision
+````
+
 Обязательно reboot
 ````
 reboot

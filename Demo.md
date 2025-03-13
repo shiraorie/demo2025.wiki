@@ -77,6 +77,9 @@ apt update && apt install frr -y
 nano /etc/frr/daemons
 ````
 
+Нужно найти строчку 
+ospfd=no и поменять на =yes
+
 ````
 systemctl restart frr
 ````
@@ -87,15 +90,15 @@ systemctl restart frr
 1. vtysh
 2. conf t
 3.router ospf
-4.passive-interface default
 4.network 192.168.100.0/26 area 0
 5.network 192.168.10.0/28 area 0
 6.network 172.16.100.0/30 area 0
-7.int tun0
-8.ex
-9.line vty
-10.password P@ssw0rd
-11.end
+7.passive-interface default
+8.int tun0
+9.ex
+10.line vty
+11.password P@ssw0rd
+12.end
 ````
 
 ````

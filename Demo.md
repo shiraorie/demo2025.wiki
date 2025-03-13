@@ -478,6 +478,9 @@ samba-tool domain info 127.0.0.1
 apt-get remove alterator-datetime
 ````
 
+МЕНЯЕМ RESOLVE ВЕЗДЕ НА 192.168.200.1
+
+
 ````
 apt-get update && apt-get install -y task-auth-ad-sssd
 ````

@@ -370,8 +370,8 @@ host-record=hq-rtr.au-team.irpo,192.168.100.1
 host-record=hq-srv.au-team.irpo,192.168.100.2
 host-record=hq-cli.au-team.irpo,192.168.10.2
 
-host-record=br-rtr.au-team.irpo,hq-rtr.au-team.irpo
-host-record=br-srv.au-team.irpo,hq-rtr.au-team.irpo
+host-record=br-rtr.au-team.irpo,192.168.200.1
+host-record=br-srv.au-team.irpo,192.168.200.2
 
 cname=wiki.au-team.irpo,hq-rtr.au-team.irpo
 cname=moodle.au-team.irpo,irpo.au-team.irpo

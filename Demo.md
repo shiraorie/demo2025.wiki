@@ -454,6 +454,8 @@ Samba-tool --realm=au-team.irpo --domain=au-team –adminpass=”PAssw0rd” --d
 samba-tool domain provision
 ````
 
+Если вдруг устоновка не пошла дальше тогда пишем rm -rf все эти команды по новой и ребутаем тачку после пишем  samba-tool domain provision
+
 Обязательно reboot
 ````
 reboot
